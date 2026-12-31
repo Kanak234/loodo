@@ -1,0 +1,11 @@
+# Signing key aur password kabhi GitHub par nahi
+*.keystore
+*.jks
+keypass.txt
+out/
+*.apk
+*.idsig
+*.zip
+/s[0-9].png
+/a.png
+/b.png

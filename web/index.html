@@ -1,0 +1,61 @@
+<!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Aage Peeche Ludo</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--ink:#fff6e3;--gold:#f6c64a;--dim:#e3b8a4}
+html,body{height:100%;overflow:hidden;background:#3b0f1f;color:var(--ink);font:16px/1.35 system-ui,Roboto,sans-serif;touch-action:manipulation}
+body{background:radial-gradient(120% 70% at 50% 40%,#8a2a3f,#4a1326 60%,#2c0a18)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:disabled{opacity:.38}
+#app{height:100%;display:flex;flex-direction:column;padding:max(6px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom))}
+#top{display:flex;align-items:center;gap:6px;padding:4px 10px;min-height:52px}
+#chips{flex:1;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.chip{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:#0003;font-size:14px;font-weight:600;border:2px solid transparent;transition:.15s;max-width:120px}
+.chip b{width:13px;height:13px;border-radius:50%;flex:none;border:1.5px solid #fff}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.on{background:var(--c);border-color:#fff;transform:scale(1.06)}.chip.done{opacity:.55}.many .chip{padding:3px 7px;font-size:12px;max-width:72px}
+.ic{width:46px;height:46px;border-radius:14px;background:#0003;font-size:21px;flex:none}
+#mid{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}canvas{display:block}
+#say{height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:18px;padding:0 12px}
+#dock{display:flex;gap:10px;padding:0 12px;height:74px}
+#dock button{flex:1;border-radius:20px;font-weight:800;font-size:20px;position:relative;border:3px solid transparent;transition:transform .08s,opacity .15s}
+#dock button:active{transform:translateY(3px)}#dock small{display:block;font-size:13px;font-weight:600;opacity:.9}
+#roll{background:linear-gradient(#ffdf7d,#f0ac22);color:#4a1326;box-shadow:0 5px 0 #a86f08}
+#back,#fwd{background:#0004;color:var(--dim)}
+#fwd.sel{background:linear-gradient(#48cf80,#1b9550);color:#fff;border-color:#fff}#back.sel{background:linear-gradient(#ff9a4d,#de5a16);color:#fff;border-color:#fff}
+#back.cut:not(.sel){animation:cut .7s infinite alternate;color:#fff}@keyframes cut{to{background:#de5a16;border-color:#ffd9a8}}
+.hide{display:none!important}
+.sheet{position:fixed;inset:0;background:radial-gradient(120% 70% at 50% 25%,#8a2a3f,#4a1326 60%,#2c0a18);display:none;overflow:auto;z-index:5}.sheet.show{display:block}
+.in{max-width:430px;margin:0 auto;min-height:100%;padding:max(20px,env(safe-area-inset-top)) 18px 20px;display:flex;flex-direction:column;gap:13px}
+h1{font-size:33px;line-height:1.05;font-weight:900;color:var(--gold);text-align:center;text-shadow:0 3px 0 #2c0a18}h1 i{font-style:normal;color:#fff}
+.box{background:#0003;border-radius:18px;padding:12px}.lab{font-size:14px;color:var(--dim);margin-bottom:8px;font-weight:600}
+.big{background:linear-gradient(#ffdf7d,#f0ac22);color:#4a1326;font-weight:900;font-size:23px;border-radius:20px;min-height:62px;box-shadow:0 5px 0 #a86f08}
+.sec{background:#fff2;border-radius:16px;min-height:50px;font-weight:700;padding:6px 12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec.sel{background:var(--gold);color:#4a1326}.sec small{display:block;font-weight:500;font-size:13px;opacity:.85}
+#step{display:flex;align-items:center;justify-content:space-between}#step button{width:58px;height:50px;border-radius:16px;background:#fff2;font-size:28px;font-weight:800}#num{font-size:27px;font-weight:900}
+.seat{display:flex;align-items:center;gap:9px;margin-top:8px}.seat b{width:26px;height:26px;border-radius:50%;border:2.5px solid #fff;flex:none}
+.seat input{flex:1;min-width:0;height:46px;border:0;border-radius:13px;background:#fff1;color:#fff;font:600 17px system-ui,Roboto,sans-serif;padding:0 13px;user-select:text;-webkit-user-select:text}.seat button{width:112px;height:46px;border-radius:13px;background:#fff2;font-weight:700;font-size:15px}.seat button.ai{background:#2c0a18;color:var(--dim)}
+ol,ul{padding-left:21px;display:grid;gap:8px}.kp{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--dim);font-size:13px;margin-top:auto;padding-top:6px}.kp img{width:30px;height:30px}
+.rk{display:flex;align-items:center;gap:12px;background:#0003;border-radius:16px;padding:12px 14px;font-weight:800;font-size:19px}.rk b{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+</style></head><body>
+<div id="app"><div id="top"><button class="ic" id="menuB" aria-label="Menu">☰</button><div id="chips"></div><button class="ic" id="snd" aria-label="Awaaz">🔊</button></div>
+<div id="mid"><canvas id="cv"></canvas></div><div id="say"></div>
+<div id="dock"><button id="roll">Paasa phenko</button><button id="back">◀ Peeche<small id="bk"></small></button><button id="fwd">Aage ▶<small id="fd"></small></button></div></div>
+
+<div class="sheet" id="home"><div class="in"><h1><i>Aage</i> Peeche <i>Ludo</i></h1>
+<button class="big hide" id="resume">Khel jaari rakho</button>
+<div class="box"><div class="lab">Kitne khiladi?</div><div id="step"><button id="less" aria-label="Kam">−</button><span id="num"></span><button id="more" aria-label="Zyada">+</button></div><div id="seats"></div></div>
+<div class="box"><div class="lab">Kaisa khel?</div><div class="two"><button class="sec" id="full">Poora<small>4 goti</small></button><button class="sec" id="quick">Jaldi<small>2 goti, ek bahar</small></button></div></div>
+<button class="big" id="play">Naya khel</button>
+<div class="two"><button class="sec" id="online">Dost ko jodo<small>jald aayega</small></button><button class="sec" id="rulesB">Kaise khelein?</button></div>
+<div class="kp"><img src="kp.png" alt="KP logo">Kanak Prabhakar</div></div></div>
+
+<div class="sheet" id="rules"><div class="in"><h1>Kaise khelein</h1><div class="box"><ul>
+<li>Paasa phenko, phir chamakti goti dabao. Goti <b>aage</b> chali jayegi.</li>
+<li><b>Peeche</b> chalna ho to pehle Peeche dabao, phir goti. Peeche ka button chamke to samjho wahan koi kat sakta hai.</li>
+<li>6 aane par goti ghar se nikalti hai. 5 ya zyada khiladi hon to 1 par bhi.</li>
+<li>Dushman ki akeli goti par pahuncho to woh kat kar <b>seedha apne ghar</b> jati hai, chahe aage se kaato ya peeche se.</li>
+<li>Sitare wale khaane, aur saath khadi do goti, surakshit hain.</li>
+<li>6 aaye, goti kaato ya manzil mile: ek baari aur. Lagataar teen 6 aayein to baari gayi.</li>
+<li>Manzil par theek ginti se hi pahunchte hain.</li>
+<li>5 ya zyada khiladi hon to har ek ko peeche ke 5 mauke milte hain, aur pehle 3 vijeta par khel khatam.</li></ul></div><button class="big" id="rulesOk">Samajh gaya</button></div></div>
+
+<div class="sheet" id="end"><div class="in"><h1 id="endH"></h1><div id="ranks" style="display:grid;gap:9px"></div><button class="big" id="again">Phir se khelo</button><button class="sec" id="endMenu">Menu</button></div></div>
+<script src="rules.js"></script><script src="game.js"></script></body></html>
